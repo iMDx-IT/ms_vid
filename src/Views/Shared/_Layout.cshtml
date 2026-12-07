@@ -1,0 +1,24 @@
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <img class="logo" src="@Configuration["AppSettings:CompanyLogo"]" alt="@Configuration["AppSettings:CompanyName"]" />
+        <span class="topbar-title">Caller Verification</span>
+    </header>
+    <main class="page">
+        @RenderBody()
+    </main>
+    <footer class="footer">
+        @Configuration["AppSettings:CompanyName"] Finance &middot; Internal use only &middot; Nothing you share here is stored.
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

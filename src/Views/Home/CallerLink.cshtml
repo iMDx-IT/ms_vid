@@ -1,0 +1,18 @@
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@{
+    ViewData["Title"] = $"{Configuration["AppSettings:CompanyName"]} Identity Check";
+    var requestUrl = ViewData["requestUrl"] as string;
+}
+
+<section class="panel caller">
+    @if (string.IsNullOrEmpty(requestUrl)) {
+        <h1>This link has expired</h1>
+        <p class="lead">Ask the person who sent it to start a new check.</p>
+    } else {
+        <h1>Confirm it's you</h1>
+        <p class="lead">@Configuration["AppSettings:CompanyName"] Finance asked you to confirm your identity.  Tap the button below on your phone, then choose your @Configuration["AppSettings:CompanyName"] Verified Employee card in Microsoft Authenticator and tap <strong>Share</strong>.</p>
+        <a class="btn btn-block" href="@requestUrl">Open Microsoft Authenticator</a>
+        <p class="hint">If you didn't expect this request, don't share your card.  Call Finance back on a number you already know.</p>
+    }
+</section>

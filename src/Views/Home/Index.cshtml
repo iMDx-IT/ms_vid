@@ -1,0 +1,65 @@
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@{
+    ViewData["Title"] = $"{Configuration["AppSettings:CompanyName"]} Caller Verification";
+}
+
+<section class="panel" id="start-panel">
+    <h1>Verify a caller before acting on a finance request</h1>
+    <p class="lead">Use this before you move money, change bank details or approve a payment that came in by phone, email or Teams.</p>
+    <ol class="how">
+        <li>Click <strong>Start a check</strong>.</li>
+        <li>Send the caller the link through a channel you already trust (their known Teams account or mobile number), or have them scan the QR code if they are with you.</li>
+        <li>They open it on their phone and share their iMDx Verified Employee card from Microsoft Authenticator.</li>
+        <li>This page shows who they are.  If it doesn't, do not act on the request.</li>
+    </ol>
+    <button type="button" id="start" class="btn">Start a check</button>
+</section>
+
+<section class="panel" id="request-panel" hidden>
+    <h2>Waiting for the caller</h2>
+    <div class="request-grid">
+        <div>
+            <p class="label">Send this link to the caller</p>
+            <div class="linkrow">
+                <input type="text" id="caller-link" readonly />
+                <button type="button" id="copy" class="btn btn-small">Copy</button>
+            </div>
+            <p class="hint">The link works once and expires in about 5 minutes.</p>
+        </div>
+        <div class="qr-col">
+            <p class="label">Or scan in person</p>
+            <div id="qrcode"></div>
+        </div>
+    </div>
+    <div id="status" class="status">Waiting for the caller to open the link...</div>
+    <button type="button" id="cancel" class="btn btn-secondary">Cancel</button>
+</section>
+
+<section class="panel" id="result-panel" hidden>
+    <div id="result-ok" hidden>
+        <h2 class="ok">Verified iMDx employee</h2>
+        <div class="person">
+            <img id="r-photo" alt="" hidden />
+            <table class="facts">
+                <tr><th>Name</th><td id="r-name"></td></tr>
+                <tr><th>Title</th><td id="r-title"></td></tr>
+                <tr><th>Email</th><td id="r-email"></td></tr>
+                <tr><th>Verified at</th><td id="r-time"></td></tr>
+            </table>
+        </div>
+        <p class="hint">Make sure this is the person the request claims to come from, and confirm the request itself with them.</p>
+    </div>
+    <div id="result-fail" hidden>
+        <h2 class="fail">Not verified</h2>
+        <p id="fail-reason"></p>
+        <p><strong>Do not act on the request.</strong></p>
+    </div>
+    <button type="button" id="again" class="btn">Check another caller</button>
+</section>
+
+@section Scripts {
+    <script src="~/js/qrcode.min.js"></script>
+    <script src="~/js/verifiedid.requestservice.client.js" asp-append-version="true"></script>
+    <script src="~/js/finance.js" asp-append-version="true"></script>
+}
