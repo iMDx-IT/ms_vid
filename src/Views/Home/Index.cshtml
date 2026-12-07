@@ -9,25 +9,25 @@
     <p class="lead">Use this before you move money, change bank details or approve a payment that came in by phone, email or Teams.</p>
     <ol class="how">
         <li>Click <strong>Start a check</strong>.</li>
-        <li>Send the caller the link through a channel you already trust (their known Teams account or mobile number), or have them scan the QR code if they are with you.</li>
-        <li>They open it on their phone and share their iMDx Verified Employee card from Microsoft Authenticator.</li>
-        <li>This page shows who they are.  If it doesn't, do not act on the request.</li>
+        <li>Click <strong>Copy</strong> and send the link to the person in Teams or email.  Look up their name yourself; never reply to a message or number the caller gave you.</li>
+        <li>Tell them to open the link <strong>on their phone, not their computer</strong>, and share their iMDx Verified Employee card in Microsoft Authenticator.</li>
+        <li>This page turns green with their name and photo.  Make sure it's the person who called you.  If it doesn't turn green, do not act on the request.</li>
     </ol>
     <button type="button" id="start" class="btn">Start a check</button>
 </section>
 
 <section class="panel" id="request-panel" hidden>
     <h2>Waiting for the caller</h2>
-    <div class="request-grid">
+    <div class="request-grid" style="grid-template-columns: 1fr;">
         <div>
-            <p class="label">Send this link to the caller</p>
+            <p class="label">Copy this link and send it in Teams or email</p>
             <div class="linkrow">
                 <input type="text" id="caller-link" readonly />
                 <button type="button" id="copy" class="btn btn-small">Copy</button>
             </div>
-            <p class="hint">The link works once and expires in about 5 minutes.</p>
+            <p class="hint">They must open it on their phone.  The link works once and expires in about 5 minutes.</p>
         </div>
-        <div class="qr-col">
+        <div class="qr-col" hidden>
             <p class="label">Or scan in person</p>
             <div id="qrcode"></div>
         </div>
