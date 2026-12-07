@@ -12,7 +12,7 @@
 
 <section class="panel" id="request-panel" hidden>
     <h2>Waiting for the caller</h2>
-    <div class="request-grid">
+    <div class="request-grid" style="grid-template-columns: 1fr;">
         <div>
             <ol class="how">
                 <li>Click <strong>Copy</strong>.</li>
@@ -25,7 +25,7 @@
             </div>
             <p class="hint">The link works once and expires in about 5 minutes.</p>
         </div>
-        <div class="qr-col">
+        <div class="qr-col" hidden>
             <p class="label">At your desk?  They can scan this with Microsoft Authenticator.</p>
             <div id="qrcode"></div>
         </div>
