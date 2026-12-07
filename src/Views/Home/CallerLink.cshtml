@@ -11,8 +11,33 @@
         <p class="lead">Ask the person who sent it to start a new check.</p>
     } else {
         <h1>Confirm it's you</h1>
-        <p class="lead">@Configuration["AppSettings:CompanyName"] Finance asked you to confirm your identity.  Tap the button below on your phone, then choose your @Configuration["AppSettings:CompanyName"] Verified Employee card in Microsoft Authenticator and tap <strong>Share</strong>.</p>
-        <a class="btn btn-block" href="@requestUrl">Open Microsoft Authenticator</a>
+        <p class="lead">@Configuration["AppSettings:CompanyName"] Finance asked you to confirm your identity with your @Configuration["AppSettings:CompanyName"] Verified Employee card.</p>
+
+        <div id="on-computer">
+            <p><strong>Pick up your phone.</strong>  Open <strong>Microsoft Authenticator</strong>, tap the QR code scanner, and scan this code.  Then choose your iMDx card and tap <strong>Share</strong>.</p>
+            <div style="display:flex;justify-content:center;margin:16px 0 8px;"><div id="qrcode"></div></div>
+        </div>
+
+        <div id="on-phone">
+            <p><strong>On your phone?</strong>  Tap the button, then choose your card and tap <strong>Share</strong>.</p>
+            <a class="btn btn-block" href="@requestUrl">Open Microsoft Authenticator</a>
+        </div>
+
         <p class="hint">If you didn't expect this request, don't share your card.  Call Finance back on a number you already know.</p>
     }
 </section>
+
+@section Scripts {
+    @if (!string.IsNullOrEmpty(requestUrl)) {
+        <script src="~/js/qrcode.min.js"></script>
+        <script>
+            (function () {
+                var url = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(requestUrl));
+                new QRCode(document.getElementById('qrcode'), { text: url, width: 220, height: 220 });
+                var ua = navigator.userAgent || '';
+                var isPhone = /Android|iPhone|iPod/i.test(ua) || (/iPad|Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+                document.getElementById(isPhone ? 'on-computer' : 'on-phone').style.display = 'none';
+            })();
+        </script>
+    }
+}

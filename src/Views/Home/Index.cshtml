@@ -10,7 +10,7 @@
     <ol class="how">
         <li>Click <strong>Start a check</strong>.</li>
         <li>Click <strong>Copy</strong> and send the link to the person in Teams or email.  Look up their name yourself; never reply to a message or number the caller gave you.</li>
-        <li>Tell them to open the link <strong>on their phone, not their computer</strong>, and share their iMDx Verified Employee card in Microsoft Authenticator.</li>
+        <li>Tell them to open the link.  On a computer, it shows a QR code they scan with Microsoft Authenticator on their phone.  On their phone, they tap <strong>Open Microsoft Authenticator</strong>.  Either way, they share their iMDx Verified Employee card.</li>
         <li>This page turns green with their name and photo.  Make sure it's the person who called you.  If it doesn't turn green, do not act on the request.</li>
     </ol>
     <button type="button" id="start" class="btn">Start a check</button>
@@ -18,17 +18,17 @@
 
 <section class="panel" id="request-panel" hidden>
     <h2>Waiting for the caller</h2>
-    <div class="request-grid" style="grid-template-columns: 1fr;">
+    <div class="request-grid">
         <div>
             <p class="label">Copy this link and send it in Teams or email</p>
             <div class="linkrow">
                 <input type="text" id="caller-link" readonly />
                 <button type="button" id="copy" class="btn btn-small">Copy</button>
             </div>
-            <p class="hint">They must open it on their phone.  The link works once and expires in about 5 minutes.</p>
+            <p class="hint">The link works once and expires in about 5 minutes.</p>
         </div>
-        <div class="qr-col" hidden>
-            <p class="label">Or scan in person</p>
+        <div class="qr-col">
+            <p class="label">If they're at your desk, they can scan this with Authenticator</p>
             <div id="qrcode"></div>
         </div>
     </div>
