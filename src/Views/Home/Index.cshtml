@@ -6,13 +6,7 @@
 
 <section class="panel" id="start-panel">
     <h1>Verify a caller before acting on a finance request</h1>
-    <p class="lead">Use this before you move money, change bank details or approve a payment that came in by phone, email or Teams.</p>
-    <ol class="how">
-        <li>Click <strong>Start a check</strong>.</li>
-        <li>Click <strong>Copy</strong> and send the link to the person in Teams or email.  Look up their name yourself; never reply to a message or number the caller gave you.</li>
-        <li>Tell them to open the link.  On a computer, it shows a QR code they scan with Microsoft Authenticator on their phone.  On their phone, they tap <strong>Open Microsoft Authenticator</strong>.  Either way, they share their iMDx Verified Employee card.</li>
-        <li>This page turns green with their name and photo.  Make sure it's the person who called you.  If it doesn't turn green, do not act on the request.</li>
-    </ol>
+    <p class="lead">Someone asked you to move money, change bank details or approve a payment by phone, email or Teams?  Confirm it's really them first.</p>
     <button type="button" id="start" class="btn">Start a check</button>
 </section>
 
@@ -20,7 +14,11 @@
     <h2>Waiting for the caller</h2>
     <div class="request-grid">
         <div>
-            <p class="label">Copy this link and send it in Teams or email</p>
+            <ol class="how">
+                <li>Click <strong>Copy</strong>.</li>
+                <li>Send the link to the person in Teams or email.  Look them up yourself; never reply to a message or number the caller gave you.</li>
+                <li>Tell them: "Open the link I sent you and share your card."</li>
+            </ol>
             <div class="linkrow">
                 <input type="text" id="caller-link" readonly />
                 <button type="button" id="copy" class="btn btn-small">Copy</button>
@@ -28,7 +26,7 @@
             <p class="hint">The link works once and expires in about 5 minutes.</p>
         </div>
         <div class="qr-col">
-            <p class="label">If they're at your desk, they can scan this with Authenticator</p>
+            <p class="label">At your desk?  They can scan this with Microsoft Authenticator.</p>
             <div id="qrcode"></div>
         </div>
     </div>
@@ -48,7 +46,7 @@
                 <tr><th>Verified at</th><td id="r-time"></td></tr>
             </table>
         </div>
-        <p class="hint">Make sure this is the person the request claims to come from, and confirm the request itself with them.</p>
+        <p class="hint">Make sure this is the person who called you.  Then follow your normal approval steps.</p>
     </div>
     <div id="result-fail" hidden>
         <h2 class="fail">Not verified</h2>
